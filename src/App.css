@@ -3,9 +3,10 @@
   padding: 32px 20px 48px;
   box-sizing: border-box;
   background:
-    radial-gradient(circle at top left, rgba(170, 59, 255, 0.18), transparent 28%),
-    radial-gradient(circle at top right, rgba(99, 102, 241, 0.14), transparent 22%),
-    linear-gradient(180deg, rgba(244, 243, 236, 0.75), transparent 38%);
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(13, 148, 136, 0.2), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 95% 5%, rgba(8, 145, 178, 0.16), transparent 45%),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(13, 148, 136, 0.08), transparent 40%),
+    var(--bg);
   transition: background 0.35s ease;
 }
 
@@ -23,10 +24,10 @@
   margin-bottom: 28px;
   padding: clamp(14px, 2vw, 22px);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 20px;
   background: var(--social-bg);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(16px);
 }
 
 .dashboard-intro {
@@ -75,9 +76,9 @@
   margin: 0 0 20px;
   padding: 14px 16px;
   border-radius: 14px;
-  border: 1px solid rgba(180, 35, 24, 0.15);
-  color: #b42318;
-  background: rgba(180, 35, 24, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  color: var(--error);
+  background: var(--error-bg);
 }
 
 .wallet-error strong {
@@ -111,8 +112,8 @@
   margin-bottom: 20px;
   padding: 20px 24px;
   border: 1px solid var(--border);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.72);
+  border-radius: 20px;
+  background: var(--social-bg);
   box-shadow: var(--shadow);
   backdrop-filter: blur(16px);
 }
@@ -149,8 +150,8 @@
 }
 
 .network-status-good {
-  color: #067647;
-  background: rgba(6, 118, 71, 0.1);
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 .dashboard-hero,
@@ -270,11 +271,11 @@
 }
 
 .price-up {
-  color: #067647;
+  color: var(--success);
 }
 
 .price-down {
-  color: #b42318;
+  color: var(--error);
 }
 
 .refresh-button {
@@ -376,9 +377,9 @@
 }
 
 .watch-btn-active {
-  color: #f59e0b;
-  border-color: rgba(245, 158, 11, 0.45);
-  background: rgba(245, 158, 11, 0.12);
+  color: var(--accent-secondary);
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
 }
 
 .filter-toggle {
@@ -401,18 +402,18 @@
 }
 
 .tx-status-success {
-  color: #067647;
-  background: rgba(6, 118, 71, 0.12);
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 .tx-status-failed {
-  color: #b42318;
-  background: rgba(180, 35, 24, 0.12);
+  color: var(--error);
+  background: var(--error-bg);
 }
 
 .tx-status-pending {
-  color: #b45309;
-  background: rgba(180, 83, 9, 0.12);
+  color: var(--warning);
+  background: var(--warning-bg);
 }
 
 .sparkline {
@@ -429,11 +430,11 @@
 }
 
 .sparkline-up {
-  stroke: #067647;
+  stroke: var(--success);
 }
 
 .sparkline-down {
-  stroke: #b42318;
+  stroke: var(--error);
 }
 
 .converter-grid {
@@ -595,9 +596,9 @@
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgba(130, 130, 130, 0.12) 20%,
-    rgba(130, 130, 130, 0.22) 40%,
-    rgba(130, 130, 130, 0.12) 60%
+    rgba(13, 148, 136, 0.08) 20%,
+    rgba(13, 148, 136, 0.16) 40%,
+    rgba(13, 148, 136, 0.08) 60%
   );
   background-size: 220% 100%;
   animation: shimmer 1.2s linear infinite;
@@ -617,8 +618,8 @@
 .dashboard-panel {
   padding: 24px;
   border: 1px solid var(--border);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  background: var(--bg-elevated);
   box-shadow: var(--shadow);
   backdrop-filter: blur(16px);
   opacity: 0;
@@ -660,10 +661,13 @@
 
 .dashboard-panel-primary {
   background:
-    linear-gradient(135deg, rgba(130, 71, 255, 0.9), rgba(170, 59, 255, 0.82)),
-    rgba(255, 255, 255, 0.78);
+    linear-gradient(135deg, rgba(13, 148, 136, 0.95), rgba(8, 145, 178, 0.88)),
+    var(--bg-elevated);
   color: white;
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    var(--shadow),
+    0 0 40px var(--glow);
 }
 
 .dashboard-panel-head {
@@ -823,9 +827,9 @@
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgba(130, 130, 130, 0.12) 20%,
-    rgba(130, 130, 130, 0.22) 40%,
-    rgba(130, 130, 130, 0.12) 60%
+    rgba(13, 148, 136, 0.08) 20%,
+    rgba(13, 148, 136, 0.16) 40%,
+    rgba(13, 148, 136, 0.08) 60%
   );
   background-size: 220% 100%;
   animation: shimmer 1.2s linear infinite;
@@ -877,15 +881,15 @@
 }
 
 .dashboard-accent-eth {
-  background: linear-gradient(135deg, #627eea, #8aa0ff);
+  background: linear-gradient(135deg, #0d9488, #2dd4bf);
 }
 
 .dashboard-accent-usdc {
-  background: linear-gradient(135deg, #2775ca, #4fa2ff);
+  background: linear-gradient(135deg, #0891b2, #22d3ee);
 }
 
 .dashboard-accent-safe {
-  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  background: linear-gradient(135deg, #059669, #34d399);
 }
 
 .asset-name,
@@ -979,8 +983,8 @@
   align-items: center;
   padding: 8px 10px;
   border-radius: 999px;
-  background: rgba(6, 118, 71, 0.1);
-  color: #067647;
+  background: var(--success-bg);
+  color: var(--success);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -1077,13 +1081,13 @@
 }
 
 .transaction-status-error {
-  color: #b42318;
-  background: rgba(180, 35, 24, 0.08);
+  color: var(--error);
+  background: var(--error-bg);
 }
 
 .transaction-status-success {
-  color: #067647;
-  background: rgba(6, 118, 71, 0.1);
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 .transaction-status-success a {
@@ -1137,13 +1141,19 @@
 
 .wallet-button-primary {
   color: white;
-  background: linear-gradient(135deg, #8247ff, #aa3bff);
+  background: linear-gradient(135deg, #0d9488, #0891b2);
+  border-color: transparent;
+}
+
+.wallet-button-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0f766e, #0e7490);
+  box-shadow: 0 8px 24px var(--glow);
 }
 
 .wallet-button-secondary {
   color: var(--text-h);
   border-color: var(--border);
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--social-bg);
 }
 
 .theme-toggle-button {
@@ -1167,25 +1177,26 @@
 
 :root[data-theme='dark'] .wallet-shell {
   background:
-    radial-gradient(circle at top left, rgba(192, 132, 252, 0.18), transparent 28%),
-    radial-gradient(circle at top right, rgba(59, 130, 246, 0.14), transparent 22%),
-    linear-gradient(180deg, rgba(47, 48, 58, 0.55), transparent 40%);
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(45, 212, 191, 0.15), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 95% 5%, rgba(34, 211, 238, 0.1), transparent 45%),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(45, 212, 191, 0.06), transparent 40%),
+    var(--bg);
 }
 
 :root[data-theme='dark'] .dashboard-panel {
-  background: rgba(22, 23, 29, 0.82);
+  background: rgba(15, 23, 42, 0.85);
 }
 
 :root[data-theme='dark'] .network-banner {
-  background: rgba(22, 23, 29, 0.82);
+  background: rgba(15, 23, 42, 0.85);
 }
 
 :root[data-theme='dark'] .dashboard-header {
-  background: rgba(22, 23, 29, 0.78);
+  background: rgba(15, 23, 42, 0.8);
 }
 
 :root[data-theme='dark'] .wallet-button-secondary {
-  background: rgba(47, 48, 58, 0.55);
+  background: rgba(30, 41, 59, 0.6);
 }
 
 :root[data-theme='dark'] .dashboard-placeholder,
@@ -1195,72 +1206,72 @@
 :root[data-theme='dark'] .dashboard-inline-status,
 :root[data-theme='dark'] .transaction-checklist,
 :root[data-theme='dark'] .history-item {
-  background: rgba(47, 48, 58, 0.45);
+  background: rgba(30, 41, 59, 0.5);
 }
 
 :root[data-theme='dark'] .wallet-error,
 :root[data-theme='dark'] .transaction-status-error {
-  color: #fda29b;
-  background: rgba(253, 162, 155, 0.12);
+  color: var(--error);
+  background: var(--error-bg);
 }
 
 :root[data-theme='dark'] .network-status-good {
-  color: #6ce9a6;
-  background: rgba(108, 233, 166, 0.12);
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 :root[data-theme='dark'] .transaction-status-success {
-  color: #6ce9a6;
-  background: rgba(108, 233, 166, 0.12);
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 :root[data-theme='dark'] .history-status {
-  color: #6ce9a6;
-  background: rgba(108, 233, 166, 0.12);
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 :root[data-theme='dark'] .price-up {
-  color: #6ce9a6;
+  color: var(--success);
 }
 
 :root[data-theme='dark'] .price-down {
-  color: #fda29b;
+  color: var(--error);
 }
 
 :root[data-theme='dark'] .sparkline-up {
-  stroke: #6ce9a6;
+  stroke: var(--success);
 }
 
 :root[data-theme='dark'] .sparkline-down {
-  stroke: #fda29b;
+  stroke: var(--error);
 }
 
 :root[data-theme='dark'] .guide-card,
 :root[data-theme='dark'] .faq-item {
-  background: rgba(47, 48, 58, 0.45);
+  background: rgba(30, 41, 59, 0.5);
 }
 
 :root[data-theme='dark'] .highlight-card {
-  background: rgba(47, 48, 58, 0.45);
+  background: rgba(30, 41, 59, 0.5);
 }
 
 :root[data-theme='dark'] .tx-status-success {
-  color: #6ce9a6;
-  background: rgba(108, 233, 166, 0.12);
+  color: var(--success);
+  background: var(--success-bg);
 }
 
 :root[data-theme='dark'] .tx-status-failed {
-  color: #fda29b;
-  background: rgba(253, 162, 155, 0.12);
+  color: var(--error);
+  background: var(--error-bg);
 }
 
 :root[data-theme='dark'] .tx-status-pending {
-  color: #fdba74;
-  background: rgba(251, 146, 60, 0.12);
+  color: var(--warning);
+  background: var(--warning-bg);
 }
 
 :root[data-theme='dark'] .guide-tab {
-  background: rgba(47, 48, 58, 0.45);
+  background: rgba(30, 41, 59, 0.5);
 }
 
 @media (max-width: 1100px) {
