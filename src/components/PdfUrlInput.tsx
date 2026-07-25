@@ -16,9 +16,9 @@ export const PdfUrlInput = ({ url, onUrlChange, onValidation, disabled }: PdfUrl
     const newUrl = e.target.value;
     onUrlChange(newUrl);
 
-    if (touched && newUrl) {
+    if (touched && newUrl.trim()) {
       validateUrl(newUrl);
-    } else if (!newUrl) {
+    } else if (!newUrl.trim()) {
       setError('');
       onValidation(false);
     }
@@ -26,7 +26,7 @@ export const PdfUrlInput = ({ url, onUrlChange, onValidation, disabled }: PdfUrl
 
   const handleBlur = () => {
     setTouched(true);
-    if (url) {
+    if (url.trim()) {
       validateUrl(url);
     }
   };
@@ -37,9 +37,7 @@ export const PdfUrlInput = ({ url, onUrlChange, onValidation, disabled }: PdfUrl
       setError('');
       onValidation(true);
     } catch (err) {
-      if (err instanceof Error) {
-        setError(err.message);
-      }
+      setError('Please enter a valid public HTTPS PDF URL.');
       onValidation(false);
     }
   };

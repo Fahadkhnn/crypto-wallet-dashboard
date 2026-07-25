@@ -2,16 +2,23 @@ import { z } from 'zod';
 
 export const pdfUrlSchema = z
   .string()
-  .url({ message: 'Please enter a valid URL' })
-  .startsWith('https://', { message: 'URL must start with https://' })
+  .trim()
+  .min(1, { message: 'Please enter a valid public HTTPS PDF URL.' })
   .refine((url) => {
     try {
       const parsed = new URL(url);
-      return parsed.protocol === 'https:' && parsed.hostname.length > 0;
+      if (parsed.protocol !== 'https:') {
+        return false;
+      }
+      if (!parsed.hostname || parsed.hostname.length === 0) {
+        return false;
+      }
+      const pathname = parsed.pathname.toLowerCase();
+      return pathname.endsWith('.pdf');
     } catch {
       return false;
     }
-  }, { message: 'Invalid HTTPS URL format' });
+  }, { message: 'Please enter a valid public HTTPS PDF URL.' });
 
 export const pdfFileSchema = z
   .instanceof(File)
