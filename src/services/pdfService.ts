@@ -29,65 +29,51 @@ export const addQrCodeToPdf = async (
     const fontSize = 10;
     const textWidth = font.widthOfTextAtSize(text, fontSize);
     
-    const lastPageIndex = pdfDoc.getPageCount() - 1;
-    let targetPage = pdfDoc.getPage(lastPageIndex);
-    const { width: pageWidth, height: pageHeight } = targetPage.getSize();
-    
-    const qrX = pageWidth - QR_SIZE_POINTS - MARGIN_POINTS;
-    const qrY = MARGIN_POINTS;
-    
     const backgroundPadding = 10;
     const backgroundHeight = QR_SIZE_POINTS + fontSize + TEXT_MARGIN + (backgroundPadding * 2);
     const backgroundWidth = QR_SIZE_POINTS + (backgroundPadding * 2);
     
-    const hasSpaceOnLastPage = qrY + backgroundHeight < pageHeight - MARGIN_POINTS;
+    const pageCount = pdfDoc.getPageCount();
     
-    if (!hasSpaceOnLastPage) {
-      targetPage = pdfDoc.addPage([pageWidth, pageHeight]);
+    for (let i = 0; i < pageCount; i++) {
+      const page = pdfDoc.getPage(i);
+      const { width: pageWidth } = page.getSize();
+      
+      const qrX = pageWidth - QR_SIZE_POINTS - MARGIN_POINTS;
+      const qrY = MARGIN_POINTS;
+      
+      const finalQrX = qrX;
+      const finalQrY = qrY + backgroundPadding;
+      
+      const backgroundX = finalQrX - backgroundPadding;
+      const backgroundY = finalQrY - backgroundPadding;
+      
+      page.drawRectangle({
+        x: backgroundX,
+        y: backgroundY,
+        width: backgroundWidth,
+        height: backgroundHeight,
+        color: rgb(1, 1, 1),
+      });
+      
+      page.drawImage(qrImage, {
+        x: finalQrX,
+        y: finalQrY + fontSize + TEXT_MARGIN,
+        width: QR_SIZE_POINTS,
+        height: QR_SIZE_POINTS,
+      });
+      
+      const textX = finalQrX + (QR_SIZE_POINTS - textWidth) / 2;
+      const textY = finalQrY;
+      
+      page.drawText(text, {
+        x: textX,
+        y: textY,
+        size: fontSize,
+        font: font,
+        color: rgb(0, 0, 0),
+      });
     }
-    
-    const finalPageWidth = targetPage.getSize().width;
-    const finalPageHeight = targetPage.getSize().height;
-    
-    let finalQrX: number;
-    let finalQrY: number;
-    
-    if (!hasSpaceOnLastPage) {
-      finalQrX = (finalPageWidth - QR_SIZE_POINTS) / 2;
-      finalQrY = (finalPageHeight - backgroundHeight) / 2 + backgroundPadding;
-    } else {
-      finalQrX = qrX;
-      finalQrY = qrY + backgroundPadding;
-    }
-    
-    const backgroundX = finalQrX - backgroundPadding;
-    const backgroundY = finalQrY - backgroundPadding;
-    
-    targetPage.drawRectangle({
-      x: backgroundX,
-      y: backgroundY,
-      width: backgroundWidth,
-      height: backgroundHeight,
-      color: rgb(1, 1, 1),
-    });
-    
-    targetPage.drawImage(qrImage, {
-      x: finalQrX,
-      y: finalQrY + fontSize + TEXT_MARGIN,
-      width: QR_SIZE_POINTS,
-      height: QR_SIZE_POINTS,
-    });
-    
-    const textX = finalQrX + (QR_SIZE_POINTS - textWidth) / 2;
-    const textY = finalQrY;
-    
-    targetPage.drawText(text, {
-      x: textX,
-      y: textY,
-      size: fontSize,
-      font: font,
-      color: rgb(0, 0, 0),
-    });
     
     const modifiedPdfBytes = await pdfDoc.save();
     
